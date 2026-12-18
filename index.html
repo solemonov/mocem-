@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>MOCEM CASINO</title>
+<style>
+  :root { --bg:#060913; --glass:rgba(16,23,42,0.75); --dark:rgba(11,16,30,0.94); --b:rgba(255,255,255,0.12); --blue:#1d6ff2; --cyan:#00d2ff; --gold:#fbbf24; --txt:#f8fafc; --mut:#94a3b8; }
+  * { box-sizing:border-box; margin:0; padding:0; font-family:system-ui,-apple-system,sans-serif; -webkit-tap-highlight-color:transparent; }
+  body { background:var(--bg); color:var(--txt); min-height:100vh; overflow-x:hidden; }
+  .bg { position:fixed; inset:0; z-index:-1; background:radial-gradient(circle at 15% 15%,rgba(29,111,242,0.3),transparent 45%),radial-gradient(circle at 85% 25%,rgba(0,210,255,0.22),transparent 45%),radial-gradient(circle at 50% 85%,rgba(124,58,237,0.25),transparent 50%),linear-gradient(180deg,#050811,#0b1226); }
+  .glass { background:var(--glass); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); border:1px solid var(--b); box-shadow:0 12px 32px rgba(0,0,0,0.45); }
+  #splash { position:fixed; inset:0; z-index:100; display:flex; align-items:center; justify-content:center; padding:20px; background:rgba(5,8,17,0.88); backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px); }
+  .s-box { max-width:390px; width:100%; padding:32px 22px; border-radius:26px; text-align:center; background:linear-gradient(160deg,rgba(22,33,62,0.9),rgba(10,15,30,0.95)); border:1px solid rgba(56,189,248,0.3); }
+  .badge { display:inline-block; padding:5px 12px; border-radius:99px; font-size:11px; font-weight:700; color:var(--cyan); background:rgba(0,210,255,0.12); margin-bottom:12px; }
+  .btn { width:100%; padding:14px; border:none; border-radius:14px; font-size:15px; font-weight:800; color:#fff; background:linear-gradient(90deg,#1d6ff2,#0ea5e9); cursor:pointer; }
+  header { position:sticky; top:10px; z-index:30; max-width:1000px; margin:10px auto 16px; padding:10px 14px; border-radius:18px; display:flex; align-items:center; justify-content:space-between; gap:8px; }
+  .tabs { display:flex; gap:5px; background:rgba(6,9,19,0.6); padding:4px; border-radius:12px; border:1px solid var(--b); }
+  .tab { padding:7px 12px; border-radius:9px; border:none; background:transparent; color:var(--mut); font-size:13px; font-weight:700; cursor:pointer; }
+  .tab.active { background:var(--blue); color:#fff; }
+  .bal { background:rgba(6,9,19,0.8); padding:6px 11px; border-radius:12px; border:1px solid rgba(251,191,36,0.35); font-size:13px; font-weight:800; color:var(--gold); }
+  main { max-width:1000px; margin:0 auto; padding:0 12px 40px; }
+  .banners { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:12px; margin-bottom:18px; }
+  .ban { border-radius:20px; padding:16px; display:flex; flex-direction:column; justify-content:space-between; border:1px solid var(--b); }
+  .b1 { background:linear-gradient(135deg,rgba(14,116,144,0.6),rgba(15,23,42,0.9)); }
+  .b2 { background:linear-gradient(135deg,rgba(29,78,216,0.6),rgba(15,23,42,0.9)); }
+  .b3 { background:linear-gradient(135deg,rgba(180,83,9,0.55),rgba(15,23,42,0.9)); }
+  .bbtn { align-self:flex-start; margin-top:10px; padding:7px 14px; border-radius:99px; border:none; font-size:12px; font-weight:700; background:#fff; color:#0f172a; cursor:pointer; }
+  .games { display:grid; grid-template-columns:repeat(auto-fill,minmax(145px,1fr)); gap:12px; }
+  .card { border-radius:18px; padding:16px 10px; text-align:center; cursor:pointer; display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:165px; }
+  .art { width:68px; height:68px; border-radius:18px; display:grid; place-items:center; font-size:34px; margin-bottom:10px; background:linear-gradient(135deg,#1d6ff2,#8b5cf6); }
+  .bonuses { display:grid; grid-template-columns:repeat(auto-fit,minmax(270px,1fr)); gap:14px; }
+  .bcard { border-radius:22px; padding:20px; text-align:center; }
+  .wheel { width:165px; height:165px; margin:14px auto; border-radius:50%; border:4px solid rgba(255,255,255,0.2); background:conic-gradient(#1d6ff2 0 60deg,#0ea5e9 60deg 120deg,#8b5cf6 120deg 180deg,#ec4899 180deg 240deg,#f59e0b 240deg 300deg,#10b981 300deg 360deg); transition:transform 3s ease; display:grid; place-items:center; font-weight:900; }
+  .mbg { position:fixed; inset:0; z-index:80; background:rgba(3,6,14,0.8); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); display:none; align-items:center; justify-content:center; padding:14px; }
+  .mbg.open { display:flex; }
+  .modal { width:100%; max-width:400px; border-radius:24px; padding:20px; background:var(--dark); border:1px solid var(--b); }
+  .bets { display:flex; gap:6px; margin:12px 0; }
+  .bet { flex:1; padding:8px; border-radius:10px; border:1px solid var(--b); background:rgba(255,255,255,0.06); color:#fff; font-weight:700; }
+  .bet.active { background:var(--blue); border-color:var(--cyan); }
+  .srow { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:12px; }
+  .scell { height:74px; border-radius:14px; background:#060913; border:1px solid var(--b); display:grid; place-items:center; font-size:34px; }
+  .rbtns { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin-bottom:12px; }
+  .rbtn { padding:10px 4px; border-radius:10px; border:2px solid transparent; font-weight:800; font-size:12px; color:#fff; }
+  .rbtn.sel { border-color:var(--gold); }
+  .mines { display:grid; grid-template-columns:repeat(5,1fr); gap:6px; margin-bottom:12px; }
+  .tile { aspect-ratio:1; border-radius:10px; border:1px solid var(--b); background:#1e293b; font-size:18px; color:#fff; display:grid; place-items:center; }
+  .tile.safe { background:rgba(16,185,129,0.35); border-color:#10b981; }
+  .tile.boom { background:rgba(239,68,68,0.45); border-color:#ef4444; }
+  .hide { display:none; }
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<div id="splash">
+  <div class="s-box">
+    <div class="badge">FREE PLAY ARCADE • @mocem</div>
+    <h1 style="font-size:28px;margin-bottom:8px;">MOCEM CASINO</h1>
+    <p style="font-size:13px;color:var(--mut);margin-bottom:22px;">Слоты, рулетка, кости, сапёр и бонусы каждые 30 минут.</p>
+    <button class="btn" id="btn-start">Начать игру</button>
+  </div>
+</div>
+
+<header class="glass">
+  <div style="font-weight:900;font-size:16px;">💎 MOCEM</div>
+  <div class="tabs">
+    <button class="tab active" data-t="casino">🎰 Казино</button>
+    <button class="tab" data-t="bonuses">🎁 Бонусы</button>
+  </div>
+  <div class="bal">🪙 <span id="bal">1000</span></div>
+</header>
+
+<main>
+  <section id="sec-casino">
+    <div class="banners">
+      <div class="ban b1"><div><b>Бонус каждые 30 мин</b><p style="font-size:12px;color:#cbd5e1;margin-top:4px;">Крути колесо и забирай до +1000 фишек</p></div><button class="bbtn" onclick="goTab('bonuses')">Забрать</button></div>
+      <div class="ban b2"><div><b>Сапёр (Mines)</b><p style="font-size:12px;color:#cbd5e1;margin-top:4px;">Открывай кристаллы и умножай ставку</p></div><button class="bbtn" onclick="openGame('mines')">Играть</button></div>
+      <div class="ban b3"><div><b>Ежедневный подарок</b><p style="font-size:12px;color:#cbd5e1;margin-top:4px;">Сундук на +1500 фишек раз в 24 часа</p></div><button class="bbtn" onclick="goTab('bonuses')">Открыть</button></div>
+    </div>
+    <h3 style="margin-bottom:12px;">Игры • @mocem</h3>
+    <div class="games">
+      <div class="card glass" onclick="openGame('slots')"><div class="art">🎰</div><b>Neon Slots</b><span style="font-size:11px;color:var(--mut)">Слоты 3x1</span></div>
+      <div class="card glass" onclick="openGame('roulette')"><div class="art" style="background:linear-gradient(135deg,#ef4444,#b91c1c)">🎡</div><b>Roulette</b><span style="font-size:11px;color:var(--mut)">Красное/Чёрное/0</span></div>
+      <div class="card glass" onclick="openGame('dice')"><div class="art" style="background:linear-gradient(135deg,#06b6d4,#2563eb)">🎲</div><b>Cyber Dice</b><span style="font-size:11px;color:var(--mut)">Больше 7 = x2</span></div>
+      <div class="card glass" onclick="openGame('mines')"><div class="art" style="background:linear-gradient(135deg,#10b981,#047857)">💣</div><b>Crystal Mines</b><span style="font-size:11px;color:var(--mut)">Сапёр 5x5</span></div>
+    </div>
+  </section>
+
+  <section id="sec-bonuses" class="hide">
+    <div class="bonuses">
+      <div class="bcard glass">
+        <h3>🎡 Колесо фортуны</h3>
+        <p style="font-size:12px;color:var(--mut);margin-top:4px;">Раз в 30 минут (150 – 1000 фишек)</p>
+        <div class="wheel" id="wheel">SPIN</div>
+        <div id="w-tm" style="font-size:13px;color:var(--cyan);margin-bottom:10px;font-weight:700;">Готово!</div>
+        <button class="btn" id="btn-w">Крутить бесплатно</button>
+        <div id="w-st" style="font-size:12px;margin-top:8px;color:var(--gold);"></div>
+      </div>
+      <div class="bcard glass">
+        <h3>🎁 Ежедневный подарок</h3>
+        <p style="font-size:12px;color:var(--mut);margin-top:4px;">+1500 фишек каждые 24 часа</p>
+        <div style="font-size:64px;margin:26px 0;">🧳</div>
+        <div id="d-tm" style="font-size:13px;color:var(--cyan);margin-bottom:10px;font-weight:700;">Доступен!</div>
+        <button class="btn" id="btn-d">Забрать +1500</button>
+        <div id="d-st" style="font-size:12px;margin-top:8px;color:var(--gold);"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="mbg" id="mbg">
+  <div class="modal">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <h3 id="m-tit">Игра</h3>
+      <button id="m-x" style="width:30px;height:30px;border-radius:50%;border:1px solid var(--b);background:rgba(255,255,255,0.1);color:#fff;">✕</button>
+    </div>
+    <div class="bets">
+      <button class="bet active" data-b="50">50</button>
+      <button class="bet" data-b="100">100</button>
+      <button class="bet" data-b="250">250</button>
+      <button class="bet" data-b="500">500</button>
+    </div>
+    <div id="v-slots" class="gv">
+      <div class="srow"><div class="scell" id="s1">🍒</div><div class="scell" id="s2">💎</div><div class="scell" id="s3">7️⃣</div></div>
+      <button class="btn" id="go-s">Крутить</button>
+    </div>
+    <div id="v-roulette" class="gv hide">
+      <div id="r-res" style="height:64px;border-radius:14px;background:#060913;display:grid;place-items:center;font-size:22px;font-weight:900;margin-bottom:10px;">Выбери цвет</div>
+      <div class="rbtns">
+        <button class="rbtn sel" data-c="red" style="background:#dc2626">Красное x2</button>
+        <button class="rbtn" data-c="green" style="background:#059669">Зеро x10</button>
+        <button class="rbtn" data-c="black" style="background:#1e293b">Чёрное x2</button>
+      </div>
+      <button class="btn" id="go-r">Крутить рулетку</button>
+    </div>
+    <div id="v-dice" class="gv hide">
+      <div style="height:80px;border-radius:14px;background:#060913;display:flex;align-items:center;justify-content:center;gap:16px;font-size:42px;margin-bottom:10px;"><span id="d1">🎲</span><span id="d2">🎲</span></div>
+      <button class="btn" id="go-d">Бросить (сумма &gt; 7)</button>
+    </div>
+    <div id="v-mines" class="gv hide">
+      <div class="mines" id="m-grid"></div>
+      <button class="btn" id="go-m">Начать раунд</button>
+    </div>
+    <div id="g-st" style="text-align:center;font-size:13px;font-weight:700;margin-top:10px;color:var(--cyan);">Сделай ставку!</div>
+  </div>
+</div>
+
+<script>
+let bal=1000, bet=50, ang=0, mOn=false, rCol='red', bombs=[], safe=0, bank=0, wLock=0, dLock=0;
+const bEl=document.getElementById('bal'), stEl=document.getElementById('g-st');
+function setB(v){ bal=Math.max(0,Math.floor(v)); bEl.textContent=bal; }
+document.getElementById('btn-start').onclick=()=>document.getElementById('splash').style.display='none';
+function goTab(n){
+  document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.t===n));
+  document.getElementById('sec-casino').classList.toggle('hide',n!=='casino');
+  document.getElementById('sec-bonuses').classList.toggle('hide',n!=='bonuses');
+}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>goTab(b.dataset.t));
+document.querySelectorAll('.bet').forEach(b=>b.onclick=()=>{
+  if(mOn)return; document.querySelectorAll('.bet').forEach(x=>x.classList.remove('active'));
+  b.classList.add('active'); bet=parseInt(b.dataset.b);
+});
+const titles={slots:'🎰 Neon Slots',roulette:'🎡 Royal Roulette',dice:'🎲 Cyber Dice',mines:'💣 Crystal Mines'};
+function openGame(t){
+  document.getElementById('m-tit').textContent=titles[t];
+  document.querySelectorAll('.gv').forEach(v=>v.classList.add('hide'));
+  document.getElementById('v-'+t).classList.remove('hide');
+  stEl.textContent='Сделай ставку!'; if(t==='mines')initM();
+  document.getElementById('mbg').classList.add('open');
+}
+document.getElementById('m-x').onclick=()=>document.getElementById('mbg').classList.remove('open');
+
+const ic=new Array('🍒','🍋','🍇','💎','7️⃣','🔔');
+document.getElementById('go-s').onclick=()=>{
+  if(bal<bet){stEl.textContent='Мало фишек!';return;} setB(bal-bet);
+  const a=ic[Math.floor(Math.random()*6)],b=ic[Math.floor(Math.random()*6)],c=ic[Math.floor(Math.random()*6)];
+  document.getElementById('s1').textContent=a; document.getElementById('s2').textContent=b; document.getElementById('s3').textContent=c;
+  if(a===b&&b===c){setB(bal+bet*5);stEl.textContent='ДЖЕКПОТ! +'+(bet*5);}
+  else if(a===b||b===c||a===c){const w=Math.floor(bet*1.5);setB(bal+w);stEl.textContent='Победа! +'+w;}
+  else stEl.textContent='Мимо!';
+};
+document.querySelectorAll('.rbtn').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.rbtn').forEach(x=>x.classList.remove('sel')); b.classList.add('sel'); rCol=b.dataset.c;
+});
+document.getElementById('go-r').onclick=()=>{
+  if(bal<bet){stEl.textContent='Мало фишек!';return;} setB(bal-bet);
+  const n=Math.floor(Math.random()*15), out=n===0?'green':(n<=7?'red':'black'), lbl=n===0?'🟢 0':(n<=7?'🔴 '+n:'⚫ '+n);
+  document.getElementById('r-res').textContent=lbl;
+  if(out===rCol){const w=bet*(out==='green'?10:2);setB(bal+w);stEl.textContent='Выигрыш +'+w;}
+  else stEl.textContent='Выпало '+lbl;
+};
+const fc=new Array('⚀','⚁','⚂','⚃','⚄','⚅');
+document.getElementById('go-d').onclick=()=>{
+  if(bal<bet){stEl.textContent='Мало фишек!';return;} setB(bal-bet);
+  const x=Math.floor(Math.random()*6),y=Math.floor(Math.random()*6),s=x+y+2;
+  document.getElementById('d1').textContent=fc[x]; document.getElementById('d2').textContent=fc[y];
+  if(s>7){setB(bal+bet*2);stEl.textContent='Сумма '+s+'! +'+(bet*2);} else stEl.textContent='Сумма '+s+' (надо >7)';
+};
+const mg=document.getElementById('m-grid'), mb=document.getElementById('go-m');
+function initM(){
+  mOn=false;safe=0;bank=0;mb.textContent='Начать раунд';mg.innerHTML='';
+  for(let i=0;i<25;i++){const t=document.createElement('button');t.className='tile';t.textContent='?';t.onclick=()=>hit(i,t);mg.appendChild(t);}
+}
+mb.onclick=()=>{
+  if(!mOn){
+    if(bal<bet){stEl.textContent='Мало фишек!';return;} setB(bal-bet);initM();mOn=true;bank=bet;bombs=[];
+    while(bombs.length<4){const r=Math.floor(Math.random()*25);if(!bombs.includes(r))bombs.push(r);}
+    mb.textContent='Забрать '+bank;stEl.textContent='На поле 4 мины!';
+  }else{setB(bal+bank);stEl.textContent='Забрано +'+bank;mOn=false;mb.textContent='Начать раунд';}
+};
+function hit(i,t){
+  if(!mOn||t.classList.contains('safe')||t.classList.contains('boom'))return;
+  if(bombs.includes(i)){mOn=false;mb.textContent='Снова';stEl.textContent='БУМ! Мина.';bombs.forEach(x=>{mg.children[x].classList.add('boom');mg.children[x].textContent='💣';});}
+  else{t.classList.add('safe');t.textContent='💎';safe++;bank=Math.floor(bet*(1+safe*0.35));mb.textContent='Забрать '+bank;}
+}
+const pz=new Array(150,250,400,500,750,1000);
+document.getElementById('btn-w').onclick=()=>{
+  if(Date.now()<wLock)return;
+  wLock=Date.now()+1800000;
+  ang+=1440+Math.floor(Math.random()*360);
+  document.getElementById('wheel').style.transform='rotate('+ang+'deg)';
+  const w=pz[Math.floor(Math.random()*6)];
+  document.getElementById('w-st').textContent='Крутится...';
+  setTimeout(()=>{
+    setB(bal+w);
+    document.getElementById('w-st').textContent='Выигрыш +'+w;
+    document.getElementById('w-tm').textContent='Через 30 мин';
+  },3000);
+};
+document.getElementById('btn-d').onclick=()=>{
+  if(Date.now()<dLock)return;
+  dLock=Date.now()+86400000;
+  setB(bal+1500);
+  document.getElementById('d-st').textContent='Получено +1500!';
+  document.getElementById('d-tm').textContent='Через 24 часа';
+};
+</script>
+</body>
+</html>
+ 
